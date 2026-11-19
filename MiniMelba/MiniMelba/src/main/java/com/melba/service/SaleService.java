@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
 public class SaleService {
 
     private static final Logger log = LoggerFactory.getLogger(SaleService.class);
-    private static final Set<String> PAYMENTS = Set.of("Efectivo", "Tarjeta", "Yape/Plin");
+    private static final Set<String> PAYMENTS = Set.of("Efectivo", "Tarjeta", "Yape/Plin,Ninguno");
 
     /** Respuesta de POST /api/sales. */
     public record CashSale(long saleId, BigDecimal total) {

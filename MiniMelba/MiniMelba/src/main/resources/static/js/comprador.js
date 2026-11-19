@@ -148,12 +148,27 @@ function renderProductos() {
                 </div>
             </article>`;
 
-        const btn = col.querySelector('.add-cart');
-        btn.addEventListener('click', () => {
-            agregar(p.id);
-            btn.innerHTML = '<i class="bi bi-check-lg"></i>';
-            setTimeout(() => { btn.innerHTML = '<i class="bi bi-bag-plus"></i>'; }, 800);
-        });
+     const btn = col.querySelector('.add-cart');
+
+btn.addEventListener('click', () => {
+    if (p.stock <= 0) {
+        btn.classList.add('agotado');
+        btn.textContent = 'Agotado';
+        btn.setAttribute('aria-label', `${p.nombre} agotado`);
+        mostrarMsg(`${p.nombre}: producto agotado.`);
+        return;
+    }
+
+    const cantidadAnterior = carrito[p.id] || 0;
+    agregar(p.id);
+
+    if ((carrito[p.id] || 0) > cantidadAnterior) {
+        btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="bi bi-bag-plus"></i>';
+        }, 800);
+    }
+});
 
         $('grid').appendChild(col);
     });

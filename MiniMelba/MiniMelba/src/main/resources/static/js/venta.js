@@ -387,6 +387,9 @@ function completarVenta() {
   if (total === 0) return msg('Agregue productos a la venta.');
   if (!pedidoSeleccionado && $('pago').value === 'Efectivo' && (parseFloat($('recibido').value) || 0) < total)
     return msg('El monto recibido es menor al total.');
+  if (!pedidoSeleccionado && $('pago').value === 'Ninguno') {
+  msg('Método de pago: Ninguno. Confirma para registrar la venta.');
+}
 
   pedirConfirmacion(`¿Desea completar la venta por ${soles(total)}?`, registrarVenta);
 }

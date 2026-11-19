@@ -8,6 +8,10 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Solo puede existir una cuenta con rol de administrador.
+CREATE UNIQUE INDEX IF NOT EXISTS users_single_admin_idx
+  ON users (role) WHERE role = 'admin';
+
 CREATE TABLE IF NOT EXISTS products (
   id BIGSERIAL PRIMARY KEY,
   code VARCHAR(30) NOT NULL UNIQUE,
