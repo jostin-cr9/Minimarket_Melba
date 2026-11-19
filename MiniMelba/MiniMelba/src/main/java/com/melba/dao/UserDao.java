@@ -11,5 +11,7 @@ public interface UserDao {
 
     long create(String name, String username, String passwordHash, Role role);
 
+    boolean hasAdmin();
+
     List<User> findAll();
 }

@@ -41,6 +41,12 @@ public class JdbcUserDao implements UserDao {
     }
 
     @Override
+    public boolean hasAdmin() {
+        Integer count = jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE role = ?", Integer.class, Role.ADMIN.getValue());
+        return count != null && count > 0;
+    }
+
+    @Override
     public List<User> findAll() {
         return jdbc.query(
                 "SELECT id, name, username, role, active, created_at FROM users ORDER BY created_at DESC",
